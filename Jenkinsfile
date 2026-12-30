@@ -1,13 +1,8 @@
+
 pipeline {
     agent any
 
     stages {
-        stage('Checkout') {
-            steps {
-                git branch: 'main',
-                    url: 'https://github.com/YOUR_USERNAME/terraform-jenkins-demo.git'
-            }
-        }
 
         stage('Terraform Init') {
             steps {
@@ -35,6 +30,14 @@ pipeline {
     }
 
     post {
+        success {
+            echo 'Terraform deployment completed successfully!'
+        }
+
+        failure {
+            echo 'Terraform pipeline failed. Please check the console output.'
+        }
+
         always {
             echo 'Terraform pipeline execution completed.'
         }
